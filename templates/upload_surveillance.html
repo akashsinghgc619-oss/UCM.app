@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h2>Upload Surveillance Image</h2>
+  <div class="construction-info">
+    <p><strong>Address:</strong> {{ construction.address }}</p>
+    <p><strong>Status:</strong> <span class="badge badge-yellow">{{ construction.status }}</span></p>
+    {% if construction.ai_flag %}
+      <div class="ai-result {{ 'ai-warn' if 'deviation' in construction.ai_flag else 'ai-ok' }}">
+        🤖 AI Analysis: {{ construction.ai_flag }}
+      </div>
+    {% endif %}
+  </div>
+
+  <form method="POST" enctype="multipart/form-data">
+    <label>Upload surveillance photo</label>
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit" class="btn-primary full-width">Upload & Analyse</button>
+  </form>
+
+  {% if construction.surveillance_images %}
+    <h3 style="margin-top:2rem">Uploaded Images</h3>
+    <div class="image-grid">
+      {% for img in construction.surveillance_images %}
+        <img src="{{ url_for('static', filename='uploads/' + img) }}" alt="Surveillance">
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h2>Review Construction #{{ construction.id }}</h2>
+
+  <div class="detail-grid">
+    <div><strong>Address</strong><p>{{ construction.address }}</p></div>
+    <div><strong>Type</strong><p>{{ construction.type }}</p></div>
+    <div><strong>Area</strong><p>{{ construction.area }} sq.ft</p></div>
+    <div><strong>Owner</strong><p>{{ construction.owner }}</p></div>
+  </div>
+
+  {% if construction.ai_flag %}
+    <div class="ai-result {{ 'ai-warn' if 'deviation' in construction.ai_flag else 'ai-ok' }}">
+      🤖 AI Report: {{ construction.ai_flag }}
+    </div>
+  {% endif %}
+
+  {% if construction.surveillance_images %}
+    <h3>Surveillance Images</h3>
+    <div class="image-grid">
+      {% for img in construction.surveillance_images %}
+        <img src="{{ url_for('static', filename='uploads/' + img) }}" alt="Surveillance">
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="POST" style="margin-top:2rem">
+    <label>Admin Verdict</label>
+    <select name="verdict">
+      <option value="Pending Review">Keep as Pending</option>
+      <option value="Authorized">Authorize — Legal Construction</option>
+      <option value="Illegal">Mark as Illegal</option>
+    </select>
+    <button type="submit" class="btn-primary full-width" style="margin-top:1rem">Submit Verdict</button>
+  </form>
+</div>
+{% endblock %}

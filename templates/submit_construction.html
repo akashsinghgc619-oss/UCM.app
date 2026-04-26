@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card wide">
+  <h2>Register Construction</h2>
+  <form method="POST">
+    <label>Property Address</label>
+    <input type="text" name="address" required placeholder="Plot 12, Sector 5, Bhopal">
+    <label>Construction Type</label>
+    <select name="type">
+      <option>Residential</option>
+      <option>Commercial</option>
+      <option>Industrial</option>
+      <option>Mixed Use</option>
+    </select>
+    <label>Total Area (sq. ft.)</label>
+    <input type="number" name="area" required placeholder="1200">
+    <label>Owner Name</label>
+    <input type="text" name="owner_name" placeholder="As on property document">
+    <label>Description</label>
+    <textarea name="description" rows="3" placeholder="Briefly describe the construction plan"></textarea>
+    <button type="submit" class="btn-primary full-width">Submit for Review</button>
+  </form>
+</div>
+{% endblock %}

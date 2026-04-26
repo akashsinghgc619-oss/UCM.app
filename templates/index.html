@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>Unauthorised Construction Monitor</h1>
+  <p>A smart platform to register, verify, and monitor construction activities in urban areas using AI surveillance.</p>
+  <div class="hero-actions">
+    <a href="{{ url_for('register') }}" class="btn-primary">Register Your Construction</a>
+    <a href="{{ url_for('login') }}" class="btn-outline">Login</a>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">📋</div>
+    <h3>Register</h3>
+    <p>Submit your construction plan with documents for official verification.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔍</div>
+    <h3>AI Monitoring</h3>
+    <p>Upload surveillance photos and let AI compare them against approved plans.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">✅</div>
+    <h3>Admin Verdict</h3>
+    <p>Admin reviews AI findings and officially marks construction as legal or illegal.</p>
+  </div>
+</section>
+{% endblock %}

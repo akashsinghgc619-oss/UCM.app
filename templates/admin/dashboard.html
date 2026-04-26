@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+  <h2>Admin Panel — All Constructions</h2>
+  <span class="badge badge-purple">Admin View</span>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-num">{{ constructions|length }}</div><div class="stat-label">Total</div></div>
+  <div class="stat-card green"><div class="stat-num">{{ constructions|selectattr('status','eq','Authorized')|list|length }}</div><div class="stat-label">Authorized</div></div>
+  <div class="stat-card red"><div class="stat-num">{{ constructions|selectattr('status','eq','Illegal')|list|length }}</div><div class="stat-label">Illegal</div></div>
+  <div class="stat-card yellow"><div class="stat-num">{{ constructions|selectattr('status','eq','Pending Review')|list|length }}</div><div class="stat-label">Pending</div></div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>#</th><th>Owner</th><th>Address</th><th>Type</th><th>AI Flag</th><th>Status</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+      {% for c in constructions %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.owner }}</td>
+        <td>{{ c.address }}</td>
+        <td>{{ c.type }}</td>
+        <td class="{{ 'text-warn' if c.ai_flag and 'deviation' in c.ai_flag else '' }}">{{ c.ai_flag or '—' }}</td>
+        <td><span class="badge badge-{{ 'green' if c.status == 'Authorized' else 'red' if c.status == 'Illegal' else 'yellow' }}">{{ c.status }}</span></td>
+        <td><a href="{{ url_for('admin_review', cid=c.id) }}" class="btn-sm">Review</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
