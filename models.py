@@ -1,19 +1,22 @@
 from extensions import db
 from datetime import datetime
-from flask_login import UserMixin # Useful for your future login system
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 
 class User(db.Model, UserMixin):
-    __tablename__ = 'users'
     id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(80), unique=True, nullable=False)
-    password = db.Column(db.String(200), nullable=False)
-    role = db.Column(db.String(20), default='citizen') # 'citizen' or 'admin'
+    name = db.Column(db.String(100))
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    password = db.Column(db.String(200))
+    role = db.Column(db.String(20), default='citizen')
+
+    def set_password(self, password):
+        self.password = generate_password_hash(password)
 
 class Report(db.Model):
-    __tablename__ = 'reports'
     id = db.Column(db.Integer, primary_key=True)
-    location = db.Column(db.String(255), nullable=False)
-    image_path = db.Column(db.String(255), nullable=False)
+    location = db.Column(db.String(255))
+    image_path = db.Column(db.String(255))
     ai_confidence = db.Column(db.Float, default=0.0)
     is_flagged = db.Column(db.Boolean, default=False)
     timestamp = db.Column(db.DateTime, default=datetime.utcnow)
